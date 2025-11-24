@@ -3,4 +3,57 @@ Dataset usado: https://www.kaggle.com/datasets/nikdavis/steam-store-games
 Se cargó la base de datos llamada "videojuegos_db"
 Se creo una colección llamada "videojuegos"
 
-Se usó { genres: "Action" } 
+Para insertar un documento se usó
+{
+  "appid": 991234,
+  "name": "Juego Inventado: Diego Sanchez",
+  "release_date": "2022-03-18",
+  "english": 1,
+  "developer": "PixelForge Labs",
+  "publisher": "NovaByte Entertainment",
+  "platforms": "windows;mac",
+  "required_age": 10,
+  "categories": "Single-player;Steam Cloud",
+  "genres": "Adventure;Fantasy;RPG",
+  "steamspy_tags": "Adventure;RPG;Fantasy;Indie",
+  "achievements": 27,
+  "positive_ratings": 860,
+  "negative_ratings": 45,
+  "average_playtime": 82,
+  "median_playtime": 30,
+  "owners": "100000-200000"
+}
+
+Para seleccionar se usó { genres: "Action" } con limite de 5.
+Para actualizar se usó un flito { name: "Juego Inventado: Diego Sanchez" } y luego {"$set: {"price": 1}}
+Para eliminar se filtró por busqueda { name: "Juego Inventado: Diego Sanchez" } y se usó la opción de eliminar directamente.
+Para menor que se filtró así { price: { $lt: 5 } }
+Para pertenezcan a se usó { genres: { $in: ["Action", "RPG"] } }
+Para mayor que se usó { positive_ratings: { $gt: 100000 } }
+
+Para las consultas de agregación se usaron stage en el pipeline
+Para agrupar por genero y contar se usó $group y se agregó
+{
+  "_id": "$genres",
+  "cantidad_juegos": { "$sum": 1 }
+}
+
+Para contar se usó $count y se agregó "total_juegos"
+
+Para el promedio (precio) se usó un $group en el stage y se agregó
+{
+  "_id": null,
+  "precio_promedio": { "$avg": "$price" }
+}
+
+Para el valor máximo (precio)  se usó un stage $group y se agregó
+{_id: null,
+      precio_maximo: { $max: "$price" }}
+
+Para el valor minimo (precio) se usó un stage $group y se agregó
+{_id: null,
+      precio_minimo: { $min: "$price" }}
+
+Para la suma del total (precio) se usó un stage $group y se agregó
+{_id: null,
+      suma_precios: { $sum: "$price" }}
