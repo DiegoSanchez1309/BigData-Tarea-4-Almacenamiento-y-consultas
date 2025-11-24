@@ -1,0 +1,6 @@
+Dataset usado: https://www.kaggle.com/datasets/nikdavis/steam-store-games 
+
+Se cargó la base de datos llamada "videojuegos_db"
+Se creo una colección llamada "videojuegos"
+
+Se usó { genres: "Action" } 
